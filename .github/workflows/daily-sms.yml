@@ -1,0 +1,53 @@
+name: PTAC Daily Training SMS
+
+# Runs every weekday morning and sends today's training post via SMS
+# to the configured number so it can be copied into the WhatsApp group.
+#
+# SETUP — add these three repository secrets before the campaign starts:
+#   TWILIO_ACCOUNT_SID   — from console.twilio.com (Account Info panel)
+#   TWILIO_AUTH_TOKEN    — from console.twilio.com (Account Info panel)
+#   TWILIO_FROM_NUMBER   — your Twilio phone number, e.g. +12223334444
+#
+# TIME — currently set to 13:00 UTC (9:00 AM Eastern / 8:00 AM Central).
+# To change the time, update the cron line below. Use https://crontab.guru
+# to convert your preferred local time to UTC.
+
+on:
+  schedule:
+    # Mon–Fri at 13:00 UTC (9:00 AM ET / 8:00 AM CT)
+    # Format: minute hour day-of-month month day-of-week
+    - cron: "0 13 * * 1-5"
+
+  # Allow manual trigger from the GitHub Actions tab for testing
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print post only — do not send SMS"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  send-daily-post:
+    name: Send Daily Training Post
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send SMS post
+        env:
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python scripts/send_sms_post.py
