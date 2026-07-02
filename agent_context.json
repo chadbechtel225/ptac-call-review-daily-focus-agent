@@ -11,6 +11,15 @@
     "data/call-review-monthly-2026-06.json",
     "data/weekly-focus-plan.json",
     "content/whatsapp-posts-3-week-campaign.md",
+    "content/whatsapp-posts-3-week-campaign.json",
     "schemas/daily-post-output.schema.json"
-  ]
+  ],
+  "sms_delivery": {
+    "to_number": "2603364113",
+    "campaign_start_date": "2026-07-06",
+    "campaign_end_date": "2026-07-24",
+    "send_time_assumption": "7:45 AM America/New_York (placeholder time/timezone not provided in brief; update if confirmed otherwise)",
+    "primary_channel": "Zapier Twilio Send SMS action (requires re-authentication as of this run)",
+    "durable_fallback": ".github/workflows/whatsapp-campaign-sms.yml (direct Twilio API, needs repo secrets)"
+  }
 }

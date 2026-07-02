@@ -49,3 +49,22 @@ Each post should include:
 ## Leadership Principle
 
 Customers should feel welcomed, heard, guided, and confident before their vehicle ever enters the bay.
+
+## Campaign Schedule
+
+- Start date: **Monday, 2026-07-06**
+- Cadence: one post every weekday for 3 weeks (15 posts total)
+- End date: Friday, 2026-07-24
+- Full schedule with ready-to-send text: `content/whatsapp-posts-3-week-campaign.json`
+
+## SMS Delivery (copy/paste into WhatsApp)
+
+Each day's post is sent by SMS to `2603364113` so it can be copied and pasted into WhatsApp.
+
+**Send time:** the campaign brief left the send time/timezone as placeholders. This repo defaults to **7:45 AM America/New_York (Eastern)** — update `.github/workflows/whatsapp-campaign-sms.yml`'s cron expression (and `scripts/send_sms_post.py` if needed) once the actual time/timezone is confirmed.
+
+Two delivery paths are available:
+
+1. **Zapier (Twilio "Send SMS" action)** — the connected app used to fulfill this request live. As of this run, the Twilio connection in Zapier needs to be re-authenticated before any message (including the verification test) can send. Re-auth here, then retry: https://mcp.zapier.com/mcp/servers/29450d7b-e15e-4087-856e-360e8b23bd1b/app-auth/TwilioCLIAPI
+   - To replicate this as a self-running Zap (so it doesn't depend on an active agent session): create a Zap with a **Schedule by Zapier** trigger (weekdays, the confirmed time) → **Twilio: Send SMS** action, `To` = `2603364113`, `Message` = the matching `message` field from `content/whatsapp-posts-3-week-campaign.json` for that date, `Send Large Messages?` = **Yes** (posts run 150–250 words, longer than a single 160-character SMS segment).
+2. **GitHub Actions workflow** (`.github/workflows/whatsapp-campaign-sms.yml`) — a durable fallback that calls the Twilio REST API directly on the same schedule, so delivery doesn't depend on any single chat session staying alive for 3 weeks. Requires these repository secrets: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM_NUMBER`, `TWILIO_TO_NUMBER` (`+12603364113`). Trigger it manually with `test: true` to send the one-time verification message ("this is a test to verify zapier function and github repo") — send it only until the connection is confirmed working, then don't re-trigger the test.

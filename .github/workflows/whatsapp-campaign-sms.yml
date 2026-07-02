@@ -1,0 +1,41 @@
+name: Send Daily WhatsApp Campaign Post via SMS
+
+on:
+  schedule:
+    # 7:45 AM America/New_York (EDT, UTC-4) on weekdays.
+    # ASSUMPTION: send time/timezone were left as placeholders in the
+    # campaign brief. Update this cron expression if a different time or
+    # timezone is confirmed.
+    - cron: "45 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send the one-time Twilio verification test message instead of a campaign post"
+        type: boolean
+        default: false
+      date:
+        description: "Override target date (YYYY-MM-DD) instead of today"
+        required: false
+
+jobs:
+  send-sms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send post
+        env:
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_FROM_NUMBER: ${{ secrets.TWILIO_FROM_NUMBER }}
+          TWILIO_TO_NUMBER: ${{ secrets.TWILIO_TO_NUMBER }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.test }}" = "true" ]; then
+            ARGS="--test"
+          elif [ -n "${{ inputs.date }}" ]; then
+            ARGS="--date ${{ inputs.date }}"
+          fi
+          python scripts/send_sms_post.py $ARGS

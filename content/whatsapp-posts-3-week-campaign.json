@@ -1,0 +1,132 @@
+{
+  "campaign_title": "Own the First 10 Seconds. Control the Last 30 Seconds.",
+  "campaign_start_date": "2026-07-06",
+  "cadence": "Monday through Friday, 3 weeks, 15 total posts",
+  "delivery": {
+    "method": "SMS via Twilio (sent through the Zapier Twilio connection), pasted manually into WhatsApp",
+    "to_number": "2603364113",
+    "note": "Twilio truncates SMS at 160 characters unless split_message is enabled. These posts run 150-250 words, so split_message must be set to \"yes\" (Send Large Messages) when sending via the Twilio Send SMS Zapier action."
+  },
+  "posts": [
+    {
+      "index": 1,
+      "date": "2026-07-06",
+      "week": 1,
+      "day": "Monday",
+      "title": "The Greeting Is the Standard",
+      "message": "*The Greeting Is the Standard*\n\nTeam, this week our focus is the required answering procedure.\n\nEvery call starts this way:\n\n“Thank you for choosing Precision Tune Auto Care, my name is [employee’s name], who do I have the pleasure of speaking with?”\n\nThat greeting is not optional. Everyone has been trained. Everyone knows the expectation. Now we execute.\n\nThat opening thanks the customer, confirms they reached Precision Tune Auto Care, identifies who they are speaking with, and gets the customer’s name so the relationship starts properly.\n\nToday’s challenge: every call starts with the required greeting exactly.\n\nAutomotive Hospitality starts before the vehicle ever enters the bay."
+    },
+    {
+      "index": 2,
+      "date": "2026-07-07",
+      "week": 1,
+      "day": "Tuesday",
+      "title": "Say It Clearly",
+      "message": "*Say It Clearly*\n\nTeam, today’s focus is clarity.\n\nThe required greeting only works if the customer can actually understand it.\n\nDo not mumble it. Do not rush it. Do not say it like you are trying to survive jury duty.\n\nSay it clearly:\n\n“Thank you for choosing Precision Tune Auto Care, my name is [employee’s name], who do I have the pleasure of speaking with?”\n\nThe customer should immediately know they reached the right place and are speaking with someone professional.\n\nToday’s challenge: slow down and say the full greeting clearly every time.\n\nProfessionalism is a practiced standard."
+    },
+    {
+      "index": 3,
+      "date": "2026-07-08",
+      "week": 1,
+      "day": "Wednesday",
+      "title": "Your Name Matters",
+      "message": "*Your Name Matters*\n\nTeam, today’s focus is ownership.\n\n“My name is [employee’s name]…”\n\nThat part matters. Customers trust people, not buildings. When you give your name, you create accountability and connection.\n\nDo not skip it. Do not mumble it. Do not treat it like filler.\n\nSay your name like you are proud to serve the customer.\n\nToday’s challenge: every call includes your name clearly and confidently.\n\nCustomers should feel welcomed, heard, guided, and confident."
+    },
+    {
+      "index": 4,
+      "date": "2026-07-09",
+      "week": 1,
+      "day": "Thursday",
+      "title": "Get and Use the Customer’s Name",
+      "message": "*Get and Use the Customer’s Name*\n\nTeam, today’s focus is the final part of the greeting:\n\n“Who do I have the pleasure of speaking with?”\n\nThat question changes the call. It turns a transaction into a relationship.\n\nOnce you have the customer’s name, use it naturally during the call.\n\nPeople want to be treated like people before they are treated like repair orders.\n\nToday’s challenge: get the customer’s name and use it at least once during the conversation.\n\nAutomotive Hospitality starts before the vehicle ever enters the bay."
+    },
+    {
+      "index": 5,
+      "date": "2026-07-10",
+      "week": 1,
+      "day": "Friday",
+      "title": "Greeting Audit",
+      "message": "*Greeting Audit*\n\nTeam, today we audit the first 10 seconds.\n\nAsk yourself:\n\n- Did I say “Thank you for choosing Precision Tune Auto Care”?\n- Did I say “my name is…”?\n- Did I ask, “Who do I have the pleasure of speaking with?”?\n- Did I sound clear, warm, and professional?\n\nIf the answer is no, fix it on the next call.\n\nThe greeting is not difficult. The only thing required is discipline.\n\nToday’s challenge: audit yourself and correct the next call immediately.\n\nThe greeting is not optional. It is the standard."
+    },
+    {
+      "index": 6,
+      "date": "2026-07-13",
+      "week": 2,
+      "day": "Monday",
+      "title": "Let the Customer Finish",
+      "message": "*Let the Customer Finish*\n\nTeam, this week we focus on active listening.\n\nToday’s rule: do not interrupt the customer.\n\nLet them explain the concern fully before jumping in with answers. When we interrupt, we may think we are being efficient, but the customer hears impatience.\n\nA two-second pause before responding can change the entire feel of the call.\n\nToday’s challenge: let every customer finish their sentence before you respond.\n\nPatience sells."
+    },
+    {
+      "index": 7,
+      "date": "2026-07-14",
+      "week": 2,
+      "day": "Tuesday",
+      "title": "Ask Better Questions",
+      "message": "*Ask Better Questions*\n\nTeam, today’s focus is clarifying questions.\n\nA good advisor does not guess. A good advisor investigates.\n\nUse questions like:\n\n- “When did you first notice it?”\n- “Does it happen all the time or only sometimes?”\n- “Are there any lights on the dash?”\n- “Have you had this looked at before?”\n\nBetter questions create better inspections, better estimates, and better trust.\n\nToday’s challenge: ask at least two clarifying questions before recommending the next step."
+    },
+    {
+      "index": 8,
+      "date": "2026-07-15",
+      "week": 2,
+      "day": "Wednesday",
+      "title": "Paraphrase the Concern",
+      "message": "*Paraphrase the Concern*\n\nTeam, today’s focus is repeating back what the customer told you.\n\nExample:\n\n“So just to make sure I understand, the vehicle is overheating mostly at idle, and you noticed it yesterday. Correct?”\n\nThat one habit builds trust fast. It shows the customer you listened and it reduces confusion later.\n\nToday’s challenge: paraphrase the customer’s concern before moving to the appointment or inspection.\n\nClarity builds trust."
+    },
+    {
+      "index": 9,
+      "date": "2026-07-16",
+      "week": 2,
+      "day": "Thursday",
+      "title": "Listen for the Real Need",
+      "message": "*Listen for the Real Need*\n\nTeam, today’s focus is listening beneath the words.\n\nSometimes the customer says, “How much is a diagnostic?”\n\nWhat they may really mean is, “Can I trust you not to waste my money?”\n\nSometimes they say, “Can you just look at it?”\n\nWhat they may really mean is, “I need help, but I am nervous about cost.”\n\nDo not just answer the words. Understand the concern behind the words.\n\nToday’s challenge: identify what the customer is really worried about before closing the call."
+    },
+    {
+      "index": 10,
+      "date": "2026-07-17",
+      "week": 2,
+      "day": "Friday",
+      "title": "Patience Wins Trust",
+      "message": "*Patience Wins Trust*\n\nTeam, today’s reminder: patience sells.\n\nRushing makes us sound careless. Listening makes us sound professional.\n\nCustomers are not an interruption to the work. Customers are the reason the work exists.\n\nToday’s challenge: slow down, listen fully, and make the customer feel heard before you make them feel scheduled.\n\nAutomotive Hospitality starts before the vehicle ever enters the bay."
+    },
+    {
+      "index": 11,
+      "date": "2026-07-20",
+      "week": 3,
+      "day": "Monday",
+      "title": "Say It Cleaner",
+      "message": "*Say It Cleaner*\n\nTeam, this week we focus on clarity.\n\nCustomers do not need rambling. They need direction.\n\nUse this structure:\n\nAcknowledge. Clarify. Recommend. Confirm.\n\nExample:\n\n“Absolutely, I understand. Since the vehicle is overheating, the best next step is to inspect the cooling system and verify the actual cause. We can get that started today. What time works best?”\n\nClean. Clear. Confident.\n\nToday’s challenge: no rambling. Lead the customer.\n\nClarity builds trust."
+    },
+    {
+      "index": 12,
+      "date": "2026-07-21",
+      "week": 3,
+      "day": "Tuesday",
+      "title": "Warmth Is Not Optional",
+      "message": "*Warmth Is Not Optional*\n\nTeam, today’s focus is tone.\n\nYou can say the right words and still sound like you would rather be folding laundry in a thunderstorm.\n\nThe customer should hear that we are glad they called.\n\nSmile before answering. Sit up. Speak clearly. Put energy in your voice.\n\nHospitality is not just what we say. It is how the customer feels when we say it.\n\nToday’s challenge: make every customer feel welcomed, not processed."
+    },
+    {
+      "index": 13,
+      "date": "2026-07-22",
+      "week": 3,
+      "day": "Wednesday",
+      "title": "Replace Weak Words",
+      "message": "*Replace Weak Words*\n\nTeam, today’s focus is removing weak language.\n\nAvoid phrases like:\n\n- “I think…”\n- “Maybe…”\n- “I guess…”\n- “You can just…”\n- “I don’t know…”\n\nUse stronger language:\n\n- “Absolutely.”\n- “The best next step is…”\n- “Here’s what we can do…”\n- “Let’s get that checked properly.”\n\nCustomers call us for confidence. Give it to them.\n\nToday’s challenge: replace weak language with confident guidance."
+    },
+    {
+      "index": 14,
+      "date": "2026-07-23",
+      "week": 3,
+      "day": "Thursday",
+      "title": "Confirm the Next Step",
+      "message": "*Confirm the Next Step*\n\nTeam, today’s focus is appointment and next-step confirmation.\n\nEvery customer should know:\n\n1. When they are coming in.\n2. What we are checking.\n3. What happens next.\n4. How we will communicate.\n\nUse this close:\n\n“Perfect. I have you scheduled for [day/time]. When you arrive, we’ll confirm your concern, perform the inspection, and call you with clear next steps before any work is done. Is this the best number to reach you?”\n\nToday’s challenge: no call ends without a clear next step.\n\nDo not just end the call. Land the call."
+    },
+    {
+      "index": 15,
+      "date": "2026-07-24",
+      "week": 3,
+      "day": "Friday",
+      "title": "Finish With Confidence",
+      "message": "*Finish With Confidence*\n\nTeam, today we finish strong.\n\nEnd the call like a professional:\n\n“Thank you, we’ll see you then.”\n\nSimple. Confident. Clear.\n\nThe customer should hang up feeling like they made the right decision.\n\nThis month’s standard is simple:\n\nStart professionally. Listen patiently. Speak with clarity. Close with direction.\n\nToday’s challenge: finish every call with gratitude and certainty.\n\nThat is Automotive Hospitality. Let’s cook."
+    }
+  ]
+}
