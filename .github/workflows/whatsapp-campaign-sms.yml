@@ -1,0 +1,63 @@
+name: PTAC WhatsApp Campaign - Daily SMS
+
+# Sends that weekday's WhatsApp training post as an SMS to the store lead's
+# phone (2603364113) so it can be copied and pasted into the WhatsApp group.
+#
+# Schedule: weekdays at 8:00 AM America/New_York (Eastern), which is 12:00
+# UTC during the campaign window (July 6-24, 2026 is inside EDT, UTC-4).
+# Update the cron line below if a different time/timezone is needed.
+#
+# Setup required once before this can send anything:
+#   1. In Zapier, create a Zap: trigger "Webhooks by Zapier -> Catch Hook",
+#      action "SMS by Zapier -> Send SMS". Map the SMS message field to the
+#      webhook's `message` field.
+#   2. Copy the Catch Hook's webhook URL.
+#   3. In this repo: Settings -> Secrets and variables -> Actions -> New
+#      repository secret, named ZAPIER_SMS_WEBHOOK_URL, value = that URL.
+# Until that secret exists, this workflow will fail with a clear error
+# instead of silently doing nothing.
+
+on:
+  schedule:
+    - cron: "0 12 * * 1-5"
+  workflow_dispatch: {}
+
+jobs:
+  send-daily-post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get today's campaign post
+        id: post
+        run: |
+          set +e
+          post="$(python3 scripts/get_daily_sms_post.py)"
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            echo "Not a campaign day (weekend, before start, or campaign finished) - skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          {
+            echo "message<<POST_EOF"
+            echo "$post"
+            echo "POST_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Send SMS via Zapier webhook
+        if: steps.post.outputs.skip == 'false'
+        env:
+          WEBHOOK_URL: ${{ secrets.ZAPIER_SMS_WEBHOOK_URL }}
+          MESSAGE: ${{ steps.post.outputs.message }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "::error::ZAPIER_SMS_WEBHOOK_URL secret is not set. See the setup steps at the top of this workflow file."
+            exit 1
+          fi
+          curl -sS -X POST "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg message "$MESSAGE" --arg to "12603364113" '{message: $message, to: $to}')" \
+            --fail
