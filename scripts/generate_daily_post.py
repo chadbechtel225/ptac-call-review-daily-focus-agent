@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLAN_PATH = ROOT / "data" / "weekly-focus-plan.json"
 
-CAMPAIGN_START_DATE = "2026-06-08"  # Update this to the Monday the campaign starts.
+CAMPAIGN_START_DATE = "2026-07-27"  # Update this to the Monday the campaign starts.
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
 

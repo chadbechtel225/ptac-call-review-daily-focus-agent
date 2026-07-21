@@ -49,3 +49,15 @@ Each post should include:
 ## Leadership Principle
 
 Customers should feel welcomed, heard, guided, and confident before their vehicle ever enters the bay.
+
+## SMS Delivery via Zapier (for copy/paste into WhatsApp)
+
+The "SMS by Zapier" integration is enabled and verified (see `data/zapier-sms-integration.json`) to text daily posts to +12603364113 so they can be copied into WhatsApp. The one-time verification test has already been sent and confirmed working — it must not be sent again.
+
+**Blocking issue:** SMS by Zapier truncates any message over 153 characters. Every daily post here is 600-900+ characters (150-250 words), so posts cannot be delivered whole through this channel as-is. Before enabling automatic daily sends, decide one of:
+
+1. Send a short SMS teaser (title + "Today's challenge" line only, under 153 characters) instead of the full post.
+2. Split each post across multiple SMS messages.
+3. Deliver the full post through a different channel (e.g. email) and use SMS only as a notification.
+
+**Also unresolved:** the requested daily send time and time zone were never specified (left as `[INSERT TIME]` / `[INSERT TIME ZONE]` in the original request). `CAMPAIGN_START_DATE` in `scripts/generate_daily_post.py` is currently set to 2026-07-27 (the next upcoming Monday) as a placeholder starting point.

@@ -1,0 +1,15 @@
+{
+  "integration": "SMS by Zapier",
+  "verified": true,
+  "verified_at": "2026-07-21T10:49:11Z",
+  "test_message_id": "SMd586a22b31c3acb2284936c05d14025d",
+  "test_message_status": "queued",
+  "recipient": "+12603364113",
+  "action": {
+    "selected_api": "SMSCLIAPI",
+    "action_key": "send_v2",
+    "tool_name": "sms_by_zapier_send_sms"
+  },
+  "note": "The one-time verification test ('this is a test to verify zapier function and github repo') has already been sent and confirmed working. Do not send that test message again.",
+  "known_limitation": "SMS by Zapier truncates messages longer than 153 characters. Every daily campaign post in content/whatsapp-posts-3-week-campaign.md is 150-250 words (600-900+ characters), so it cannot be delivered intact through this integration as a single SMS. This must be resolved (shorten to an SMS-length teaser + link, split into multiple texts, or switch delivery channel) before the 15-post campaign is auto-sent via this method."
+}
